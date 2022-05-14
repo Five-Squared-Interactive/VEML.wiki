@@ -1,9 +1,13 @@
 Virtual Environment Markup Language (VEML) implements an eXtensible Markup Language (XML) schema. This page defines the top-level XML schema.
 
+
+***
+
 # VEML v0.1
 
 ## Sample Document
 
+```
 <veml>
   <metadata>
     <title>WebVerse Demo</title>
@@ -31,9 +35,13 @@ Virtual Environment Markup Language (VEML) implements an eXtensible Markup Langu
     </entity>
   </environment>
 </veml>
+```
 
 ## Document Fields
 
 * [Metadata]() - Contains metadata and top-level information for the world.
 
 * [Environment]() - Contains information about the contents of the world.
+
+
+***
