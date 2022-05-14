@@ -39,7 +39,7 @@ Virtual Environment Markup Language (VEML) implements an eXtensible Markup Langu
 
 ## Top-Level Document Fields
 
-* [metadata](https://github.com/Five-Squared-Interactive/VEML/wiki/High-Level-Document-Structure#metadata-fields) - Contains metadata and top-level information for the world.
+* [metadata](https://github.com/Five-Squared-Interactive/VEML/wiki/Document-Structure#metadata-fields) - Contains metadata and top-level information for the world.
 
 * [environment]() - Contains information about the contents of the world.
 
