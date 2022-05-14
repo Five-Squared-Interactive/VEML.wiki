@@ -41,32 +41,112 @@ Virtual Environment Markup Language (VEML) implements an eXtensible Markup Langu
 
 * [metadata](https://github.com/Five-Squared-Interactive/VEML/wiki/Document-Structure#metadata-fields) - Contains metadata and top-level information for the world.
 
-* [environment]() - Contains information about the contents of the world.
+* [environment](https://github.com/Five-Squared-Interactive/VEML/wiki/Document-Structure#environment-fields) - Contains information about the contents of the world.
 
 ## Metadata Fields
 
 * title - The title for the document.
 
+  Minimum: 1
+
+  Maximum: 1
+
 * script - Script to load. Will be loaded immediately.
 
+  Minimum: 0
+
+  Maximum: unbounded
+
 * inputevent - Event to invoke when an input is received.
+
+  Minimum: 0
+
+  Maximum: unbounded
 
   Parameters:
 
   * [input]() - Input to monitor.
 
+    Minimum: 1
+
+    Maximum: 1
+
   * event - Code to invoke when input received.
 
+    Minimum: 1
+
+    Maximum: 1
+
 * [synchronizationservice]() - A synchronization service to connect to when the document is loaded.
+
+  Minimum: 0
+
+  Maximum: unbounded
 
   Parameters:
 
   * type - The type of synchronization service to use.
 
+    Minimum: 1
+
+    Maximum: 1
+
   * address - The address to connect to.
+
+    Minimum: 1
+
+    Maximum: 1
 
   * id - The ID to use for this client with the service.
 
+    Minimum: 1
+
+    Maximum: 1
+
   * session - The tag for the session to join.
+
+    Minimum: 1
+
+    Maximum: 1
+
+## Environment Fields
+
+* [background]() - The background to use for the environment.
+
+  Minimum: 1
+
+  Maximum: 1
+
+* [entity]() - An entity to place in the environment.
+
+  Minimum: 0
+
+  Maximum: unbounded
+
+  Parameters:
+
+  * type: The type of entity.
+
+    Minimum: 1
+
+    Maximum: 1
+
+  * id: The ID for the entity.
+
+    Minimum: 0
+
+    Maximum: 1
+
+  * tag: The tag for the entity.
+
+    Minimum: 1
+
+    Maximum: 1
+
+  * synchronizer: The synchronizer to use on the entity.
+
+    Minimum: 0
+
+    Maximum: 1
 
 ***
