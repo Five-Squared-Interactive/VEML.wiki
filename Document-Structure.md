@@ -1,4 +1,4 @@
-Virtual Environment Markup Language (VEML) implements an eXtensible Markup Language (XML) schema. This page defines the top-level XML schema.
+Virtual Environment Markup Language (VEML) implements an eXtensible Markup Language (XML) schema. This page defines the XML schema.
 
 
 ***
@@ -37,11 +37,36 @@ Virtual Environment Markup Language (VEML) implements an eXtensible Markup Langu
 </veml>
 ```
 
-## Document Fields
+## Top-Level Document Fields
 
-* [Metadata]() - Contains metadata and top-level information for the world.
+* [metadata](https://github.com/Five-Squared-Interactive/VEML/wiki/High-Level-Document-Structure#Metadata-Fields) - Contains metadata and top-level information for the world.
 
-* [Environment]() - Contains information about the contents of the world.
+* [environment]() - Contains information about the contents of the world.
 
+## Metadata Fields
+
+* title - The title for the document.
+
+* script - Script to load. Will be loaded immediately.
+
+* inputevent - Event to invoke when an input is received.
+
+  Parameters:
+
+  * [input]() - Input to monitor.
+
+  * event - Code to invoke when input received.
+
+* [synchronizationservice]() - A synchronization service to connect to when the document is loaded.
+
+  Parameters:
+
+  * type - The type of synchronization service to use.
+
+  * address - The address to connect to.
+
+  * id - The ID to use for this client with the service.
+
+  * session - The tag for the session to join.
 
 ***
