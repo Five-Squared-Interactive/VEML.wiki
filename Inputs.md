@@ -2,6 +2,12 @@ The VEML document can specify a series of inputs that will be tied to script log
 
 # Input types
 
+| Input Name | Description | Required Arguments | Callback Arguments |
+| ---------- | ----------- | ------------------ | ------------------ |
+| move | Invoked when a move is performed. On a desktop platform, this is triggered by the WASD/Arrow keys. | None. | <li>x (float) - X axis of the move.</li><li>y (float) - Y axis of the move.</li><li>z (float) - Z axis of the move.</li> |
+| endmove | Invoked when a move is completed. | None. | None. |
+
+
 * move - Invoked when a move is performed. On a desktop platform, this is triggered by the WASD/Arrow keys.
 
   Required Arguments:
