@@ -32,11 +32,57 @@ An entity is any type of object that exists in an environment. It can be solid, 
 
 # Container Entity Definition
 
+The container entity extends the [base entity]().
+
+It does not contain any additional fields.
+
 # Character Entity Definition
+
+The character entity extends the [base entity]().
+
+Additional Fields:
+
+* model: string[] - The 3D model to use for the character. Defaults to platform's default.
+
+  Minimum: 0
+
+  Maximum: 1
+
+* model_transform: [transform]() - The transform to apply to the 3D model relative to the entity. Defaults to position: 0, 0, 0; rotation: 0, 0, 0, 1; scale: 1, 1, 1.
+
+  Minimum: 0
+
+  Maximum: 1
 
 # Mesh Entity Definition
 
+The mesh entity extends the [base entity]().
+
+Additional Fields:
+
+* mesh_name: string - Name of the mesh model to load.
+
+  Minimum: 1
+
+  Maximum: 1
+
+* mesh_resources: string[] - Resources to download to enable the loading of the mesh model.
+
+  Minimum: 0
+
+  Maximum: 1
+
 # Light Entity Definition
+
+The light entity extends the [base entity]().
+
+* color: string - Color (either RGB/RGBA or Hex color code) to apply to the light. Defaults to white.
+
+* temperature: integer - Temperature in Kelvin to apply to the light.
+
+* intensity: float - Intensity multiplier to apply to the light.
+
+* range: float - Range of the light.
 
 # Terrain Entity Definition
 
