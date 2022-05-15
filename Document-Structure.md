@@ -77,7 +77,7 @@ Virtual Environment Markup Language (VEML) implements an eXtensible Markup Langu
 
     Maximum: 1
 
-* [synchronizationservice]() - A synchronization service to connect to when the document is loaded.
+* [synchronizationservice](https://github.com/Five-Squared-Interactive/VEML/wiki/Synchronization-Service) - A synchronization service to connect to when the document is loaded.
 
   Minimum: 0
 
