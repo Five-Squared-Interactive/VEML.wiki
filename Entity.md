@@ -84,6 +84,14 @@ The light entity extends the [base entity]().
 
 * range: float - Range of the light.
 
+* spot_angle - Angle of the light's spotlight cone in degrees.
+
+  * inner: float - Inner spot angle.
+
+  * outer: float - Outer spot angle.
+
+* type - Type of the light. Can be "directional", "spot", or "point".
+
 # Terrain Entity Definition
 
 # Text Entity Definition
