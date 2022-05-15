@@ -65,7 +65,7 @@ Virtual Environment Markup Language (VEML) implements an eXtensible Markup Langu
 
   Parameters:
 
-  * [input]() - Input to monitor.
+  * [input](https://github.com/Five-Squared-Interactive/VEML/wiki/Inputs) - Input to monitor.
 
     Minimum: 1
 
