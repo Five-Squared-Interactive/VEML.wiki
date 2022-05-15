@@ -117,7 +117,7 @@ Virtual Environment Markup Language (VEML) implements an eXtensible Markup Langu
 
   Maximum: 1
 
-* [entity]() - An entity to place in the environment.
+* [entity](https://github.com/Five-Squared-Interactive/VEML/wiki/Entity) - An entity to place in the environment.
 
   Minimum: 0
 
