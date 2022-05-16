@@ -6,7 +6,7 @@ An entity is any type of object that exists in an environment. It can be solid, 
 
 # Base Entity Definition
 
-* transform: [transform]() - The transform of the entity.
+* transform: [transform](https://github.com/Five-Squared-Interactive/VEML/wiki/Transform) - The transform of the entity.
 
   Minimum: 1
 
@@ -48,7 +48,7 @@ Additional Fields:
 
   Maximum: 1
 
-* model_transform: [transform]() - The transform to apply to the 3D model relative to the entity. Defaults to position: 0, 0, 0; rotation: 0, 0, 0, 1; scale: 1, 1, 1.
+* model_transform: [transform](https://github.com/Five-Squared-Interactive/VEML/wiki/Transform) - The transform to apply to the 3D model relative to the entity. Defaults to position: 0, 0, 0; rotation: 0, 0, 0, 1; scale: 1, 1, 1.
 
   Minimum: 0
 
