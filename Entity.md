@@ -32,13 +32,13 @@ An entity is any type of object that exists in an environment. It can be solid, 
 
 # Container Entity Definition
 
-The container entity extends the [base entity]().
+The container entity extends the [base entity](https://github.com/Five-Squared-Interactive/VEML/wiki/Entity#base-entity-definition).
 
 It does not contain any additional fields.
 
 # Character Entity Definition
 
-The character entity extends the [base entity]().
+The character entity extends the [base entity](https://github.com/Five-Squared-Interactive/VEML/wiki/Entity#base-entity-definition).
 
 Additional Fields:
 
@@ -56,7 +56,7 @@ Additional Fields:
 
 # Mesh Entity Definition
 
-The mesh entity extends the [base entity]().
+The mesh entity extends the [base entity](https://github.com/Five-Squared-Interactive/VEML/wiki/Entity#base-entity-definition).
 
 Additional Fields:
 
@@ -74,15 +74,33 @@ Additional Fields:
 
 # Light Entity Definition
 
-The light entity extends the [base entity]().
+The light entity extends the [base entity](https://github.com/Five-Squared-Interactive/VEML/wiki/Entity#base-entity-definition).
+
+Additional Fields:
 
 * color: string - Color (either RGB/RGBA or Hex color code) to apply to the light. Defaults to white.
 
+  Minimum: 0
+
+  Maximum: 1
+
 * temperature: integer - Temperature in Kelvin to apply to the light.
+
+  Minimum: 0
+
+  Maximum: 1
 
 * intensity: float - Intensity multiplier to apply to the light.
 
+  Minimum: 0
+
+  Maximum: 1
+
 * range: float - Range of the light.
+
+  Minimum: 0
+
+  Maximum: 1
 
 * spot_angle - Angle of the light's spotlight cone in degrees.
 
@@ -90,8 +108,81 @@ The light entity extends the [base entity]().
 
   * outer: float - Outer spot angle.
 
+  Minimum: 0
+
+  Maximum: 1
+
 * type - Type of the light. Can be "directional", "spot", or "point".
+
+  Minimum: 1
+
+  Maximum: 1
 
 # Terrain Entity Definition
 
+The terrain entity extends the [base entity](https://github.com/Five-Squared-Interactive/VEML/wiki/Entity#base-entity-definition).
+
+Additional Fields:
+
+* length: float - Length of the terrain.
+
+  Minimum: 1
+
+  Maximum: 1
+
+* width: float - Width of the terrain.
+
+  Minimum: 1
+
+  Maximum: 1
+
+* height: float - Height of the terrain.
+
+  Minimum: 1
+
+  Maximum: 1
+
+* heights: string - Heightmap for the terrain. A JSON-formatted list of lists of floats.
+
+  Example:
+
+  ```
+  "[
+     [ 1, 2, 3 ],
+     [ 4, 5, 6 ],
+     [ 7, 8, 9 ]
+   ]"
+  ```
+  Minimum: 1
+
+  Maximum: 1
+
 # Text Entity Definition
+
+The text entity extends the [base entity](https://github.com/Five-Squared-Interactive/VEML/wiki/Entity#base-entity-definition).
+
+Additional Fields:
+
+* text: string - The text to populate the text entity with.
+
+  Minimum: 1
+
+  Maximum: 1
+
+* font_family: string - the font family to use for the text entity.
+
+  Minimum: 1
+
+  Maximum: 1
+
+* font_size: integer - the font size to use for the text entity.
+
+  Minimum: 1
+
+  Maximum: 1
+
+* world_space: bool - Whether or not the text entity is placed in world space (versus on the screen).
+
+  Minimum: 1
+
+  Maximum: 1
