@@ -3,7 +3,7 @@ Virtual Environment Markup Language (VEML) implements an eXtensible Markup Langu
 
 ***
 
-# VEML v0.1
+# VEML v1.0
 
 ## Sample Document
 
@@ -45,39 +45,33 @@ Virtual Environment Markup Language (VEML) implements an eXtensible Markup Langu
 
 ## Metadata Fields
 
-* title - The title for the document.
+* title - Title for the world.
+
+  Type: String
 
   Minimum: 1
 
   Maximum: 1
 
-* script - Script to load. Will be loaded immediately.
+* script - Scripts to be run in the world.
+
+  Type: String
 
   Minimum: 0
 
   Maximum: unbounded
 
-* inputevent - Event to invoke when an input is received.
+* inputevent - Input events for the world.
+
+  Type: [inputevent](https://github.com/Five-Squared-Interactive/VEML/wiki/InputEvents)
 
   Minimum: 0
 
   Maximum: unbounded
 
-  Parameters:
+* synchronizationservice - Synchronization services for the world.
 
-  * [input](https://github.com/Five-Squared-Interactive/VEML/wiki/Inputs) - Input to monitor.
-
-    Minimum: 1
-
-    Maximum: 1
-
-  * event - Code to invoke when input received.
-
-    Minimum: 1
-
-    Maximum: 1
-
-* [synchronizationservice](https://github.com/Five-Squared-Interactive/VEML/wiki/Synchronization-Service) - A synchronization service to connect to when the document is loaded.
+  Type: [synchronizationservice](https://github.com/Five-Squared-Interactive/VEML/wiki/Synchronization-Service)
 
   Minimum: 0
 
@@ -111,13 +105,13 @@ Virtual Environment Markup Language (VEML) implements an eXtensible Markup Langu
 
 ## Environment Fields
 
-* [background](https://github.com/Five-Squared-Interactive/VEML/wiki/Backgrounds) - The background to use for the environment.
+* [background](https://github.com/Five-Squared-Interactive/VEML/wiki/Backgrounds) - Color/panorama to apply to the background.
 
   Minimum: 1
 
   Maximum: 1
 
-* [entity](https://github.com/Five-Squared-Interactive/VEML/wiki/Entity) - An entity to place in the environment.
+* [entity](https://github.com/Five-Squared-Interactive/VEML/wiki/Entity) - Entities to place in the environment.
 
   Minimum: 0
 
