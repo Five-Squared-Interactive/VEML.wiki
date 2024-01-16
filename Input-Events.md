@@ -14,7 +14,7 @@ Parameters to a function should be represented using a single "?".
 
   Maximum: 1
   
-  *See [Input types](https://github.com/Five-Squared-Interactive/VEML/wiki/InputEvents#input-types).*
+  *See [Input types](https://github.com/Five-Squared-Interactive/VEML/wiki/Input-Events#input-types).*
 
 * event - Code to invoke when input received.
 
