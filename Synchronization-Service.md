@@ -10,7 +10,7 @@ A synchronization service is simply a web service that provides synchronization 
 
 * type - Type of synchronization service (i.e. vss)
 
-Type: String
+  Type: String
 
   Minimum: 1
 
@@ -18,7 +18,7 @@ Type: String
 
 * address - Address of the synchronization service
 
-Type: String
+  Type: String
 
   Minimum: 1
 
@@ -26,7 +26,7 @@ Type: String
 
 * id - ID of session (UUID-encoded)
 
-Type: String
+  Type: String
 
   Minimum: 1
 
@@ -34,7 +34,7 @@ Type: String
 
 * session - A name for the session
 
-Type: String
+  Type: String
 
   Minimum: 1
 
