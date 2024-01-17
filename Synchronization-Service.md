@@ -6,8 +6,42 @@ A synchronization service is simply a web service that provides synchronization 
 
 # Synchronization Services
 
+## Synchronization Service Fields
+
+* type - Type of synchronization service (i.e. vss)
+
+Type: String
+
+  Minimum: 1
+
+  Maximum: 1
+
+* address - Address of the synchronization service
+
+Type: String
+
+  Minimum: 1
+
+  Maximum: 1
+
+* id - ID of session (UUID-encoded)
+
+Type: String
+
+  Minimum: 1
+
+  Maximum: 1
+
+* session - A name for the session
+
+Type: String
+
+  Minimum: 1
+
+  Maximum: 1
+
 ## VOS Synchronization Service
 
 The Virtual reality Operating System (VOS) Synchronization Service (VSS) is an MQTT-based protocol for performing entity synchronization.
 
-type: "vos"
+type: "vss"
