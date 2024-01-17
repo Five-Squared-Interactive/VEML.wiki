@@ -10,28 +10,78 @@ Virtual Environment Markup Language (VEML) implements an eXtensible Markup Langu
 ```
 <veml>
   <metadata>
-    <title>WebVerse Demo</title>
-    <script>main.js</script>
-    <script>synchronize.js</script>
-    <script>character.js</script>
-    <inputevents input="move" event="MoveCharacter(?);"></inputevents>
-    <inputevents input="endmove" event="EndMoveCharacter();"></inputevents>
-    <inputevents input="look" event="LookCharacter(?);"></inputevents>
-    <inputevents input="endlook" event="EndLookCharacter();"></inputevents>
-    <synchronizationservice type="vos" address="127.0.0.1:15525" id="test" session="test"></synchronizationservice>
+    <title>VEML Sample</title>
+    <script>vossynchronization.js</script>
+    <script>thirdpersoncharacter.js</script>
+    <script>index.js</script>
+    <inputevent input="move" event="thirdPersonCharacter.MoveCharacter(?);"></inputevent>
+    <inputevent input="endmove" event="thirdPersonCharacter.EndMoveCharacter();"></inputevent>
+    <inputevent input="look" event="thirdPersonCharacter.LookCharacter(?);"></inputevent>
+    <inputevent input="endlook" event="thirdPersonCharacter.EndLookCharacter();"></inputevent>
+    <inputevent input="key" event="thirdPersonCharacter.OnKeyPress(?)"></inputevent>
+    <inputevent input="endkey" event="thirdPersonCharacter.OnKeyRelease(?)"></inputevent>
+    <inputevent input="lefttouchpadvaluechange" event="thirdPersonCharacter.MoveCharacter(?);"></inputevent>
+    <inputevent input="righttouchpadvaluechange" event="thirdPersonCharacter.LiftCharacter(?);"></inputevent>
   </metadata>
   <environment>
     <background>
-      <panorama>night.png</panorama>
+      <panorama>background.png</panorama>
     </background>
-    <entity type="meshentity" tag="test" synchronizer="test">
-      <transform>
-        <position x=0 y=0 z=0></position>
-        <rotation x=0 y=0 z=0 w=0></rotation>
-        <size x=1 y=1 z=1></size>
+    <entity type="meshentity" tag="floor">
+      <mesh-name>floor.glb</mesh-name>
+      <mesh-resource>floor.glb</mesh-resource>
+      <transform type="scaletransform">
+        <position x="0" y="0" z="0"></position>
+        <rotation x="0.7071" y="0" z="0" w="0.7071"></rotation>
+        <scale x="1" y="1" z="1"></scale>
       </transform>
-      <mesh_name>test.gltf</mesh_name>
-      <mesh_resources>test.gltf</mesh_resources>
+      <entity type="lightentity" tag="Light">
+        <transform type="scaletransform">
+          <position x="0" y="75" z="0"></position>
+          <rotation x="1" y="1" z="0" w="1"></rotation>
+          <scale x="0" y="0" z="0"></scale>
+        </transform>
+      </entity>
+    </entity>
+    <entity type="meshentity" tag="table">
+      <mesh-name>table.glb</mesh-name>
+      <mesh-resource>table.glb</mesh-resource>
+      <transform type="scaletransform">
+        <position x="0" y="0" z="0"></position>
+        <rotation x="0.7071" y="0" z="0" w="0.7071"></rotation>
+        <scale x="1" y="1" z="1"></scale>
+      </transform>
+    </entity>
+    <entity type="canvasentity" tag="Controls">
+        <transform type="scaletransform">
+          <position x="0" y="0" z="0"></position>
+          <rotation x="1" y="1" z="0" w="1"></rotation>
+          <scale x="1" y="1" z="1"></scale>
+        </transform>
+        <entity type="buttonentity" tag="Up" on-click-event="thirdPersonCharacter.MoveCharacterOneStep(0, 1);">
+          <transform type="canvastransform">
+            <position-percent x="0.76" y="0.64"></position-percent>
+            <size-percent x="0.1" y="0.1"></size-percent>
+          </transform>
+        </entity>
+        <entity type="buttonentity" tag="Down" on-click-event="thirdPersonCharacter.MoveCharacterOneStep(0, -1);">
+          <transform type="canvastransform">
+            <position-percent x="0.76" y="0.88"></position-percent>
+            <size-percent x="0.1" y="0.1"></size-percent>
+          </transform>
+        </entity>
+        <entity type="buttonentity" tag="Left" on-click-event="thirdPersonCharacter.MoveCharacterOneStep(-1, 0);">
+          <transform type="canvastransform">
+            <position-percent x="0.64" y="0.76"></position-percent>
+            <size-percent x="0.1" y="0.1"></size-percent>
+          </transform>
+        </entity>
+        <entity type="buttonentity" tag="Right" on-click-event="thirdPersonCharacter.MoveCharacterOneStep(1, 0);">
+          <transform type="canvastransform">
+            <position-percent x="0.88" y="0.76"></position-percent>
+            <size-percent x="0.1" y="0.1"></size-percent>
+          </transform>
+        </entity>
     </entity>
   </environment>
 </veml>
@@ -53,7 +103,7 @@ Virtual Environment Markup Language (VEML) implements an eXtensible Markup Langu
 
   Maximum: 1
 
-* script - Scripts to be run in the world.
+* script - Scripts to be run in the world. Can be either a filename/path or script logic.
 
   Type: String
 
@@ -63,7 +113,7 @@ Virtual Environment Markup Language (VEML) implements an eXtensible Markup Langu
 
 * inputevent - Input events for the world.
 
-  Type: [inputevent](https://github.com/Five-Squared-Interactive/VEML/wiki/InputEvents)
+  Type: [inputevent](https://github.com/Five-Squared-Interactive/VEML/wiki/Input-Events)
 
   Minimum: 0
 
