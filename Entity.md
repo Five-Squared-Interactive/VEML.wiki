@@ -2,9 +2,11 @@ The VEML document can specify 0 or more entities to place in the environment. Th
 
 # What is an Entity?
 
-An entity is any type of object that exists in an environment. It can be solid, liquid, invisible, part of the UI, or something else.
+An entity is any type of object that exists in an environment. It can be solid, fluid, invisible, part of the UI, or something else.
 
 # Base Entity Definition
+
+Elements:
 
 * transform: [transform](https://github.com/Five-Squared-Interactive/VEML/wiki/Transform) - The transform of the entity.
 
@@ -12,19 +14,33 @@ An entity is any type of object that exists in an environment. It can be solid, 
 
   Maximum: 1
 
-* children: entity[] - The entities that fall directly under this entity in the hierarchy tree.
+* entity: entity[] - The entities that fall directly under this entity in the hierarchy tree.
 
   Minimum: 0
 
   Maximum: unbounded
 
-* tag: string - A tag to apply to the entity.
+* synchronizer: string - ID of the synchronizer to synchronize the entity with.
 
   Minimum: 0
 
   Maximum: 1
 
-* synchronizer: string - ID of the synchronizer to synchronize the entity with.
+Attributes:
+
+* tag: string - A tag to apply to the entity. This differs from an ID in that an entity is not guaranteed to be uniquely identifiable by its tag. Intended to be human readable.
+
+  Minimum: 1
+
+  Maximum: 1
+  
+* id: string - A UUID-encoded identifier for the entity. If one is not provided, the engine will define a new one.
+
+  Minimum: 0
+
+  Maximum: 1
+  
+* on-load-event: string - An optional event (script logic) to invoke upon completing loading of the entity.
 
   Minimum: 0
 
@@ -40,19 +56,31 @@ It does not contain any additional fields.
 
 The character entity extends the [base entity](https://github.com/Five-Squared-Interactive/VEML/wiki/Entity#base-entity-definition).
 
+It does not contain any additional fields.
+  
+# Canvas Entity Definition
+
+The character entity extends the [base entity](https://github.com/Five-Squared-Interactive/VEML/wiki/Entity#base-entity-definition).
+
+It does not contain any additional fields.
+  
+# Button Entity Definition
+
+The character entity extends the [base entity](https://github.com/Five-Squared-Interactive/VEML/wiki/Entity#base-entity-definition).
+
 Additional Fields:
 
-* model: string[] - The 3D model to use for the character. Defaults to platform's default.
+* on-click-event: string - An event to invoke upon clicking of the button.
 
   Minimum: 0
 
   Maximum: 1
 
-* model_transform: [transform](https://github.com/Five-Squared-Interactive/VEML/wiki/Transform) - The transform to apply to the 3D model relative to the entity. Defaults to position: 0, 0, 0; rotation: 0, 0, 0, 1; scale: 1, 1, 1.
+# Input Entity Definition
 
-  Minimum: 0
+The character entity extends the [base entity](https://github.com/Five-Squared-Interactive/VEML/wiki/Entity#base-entity-definition).
 
-  Maximum: 1
+It does not contain any additional fields.
 
 # Mesh Entity Definition
 
@@ -60,63 +88,23 @@ The mesh entity extends the [base entity](https://github.com/Five-Squared-Intera
 
 Additional Fields:
 
-* mesh_name: string - Name of the mesh model to load.
+* mesh-name: string - Name of the top-level mesh.
 
   Minimum: 1
 
   Maximum: 1
 
-* mesh_resources: string[] - Resources to download to enable the loading of the mesh model.
+* mesh-resource: string[] - A list of files containing mesh resources to load for the mesh.
 
-  Minimum: 0
+  Minimum: 1
 
-  Maximum: 1
+  Maximum: unbounded
 
 # Light Entity Definition
 
 The light entity extends the [base entity](https://github.com/Five-Squared-Interactive/VEML/wiki/Entity#base-entity-definition).
 
-Additional Fields:
-
-* color: string - Color (either RGB/RGBA or Hex color code) to apply to the light. Defaults to white.
-
-  Minimum: 0
-
-  Maximum: 1
-
-* temperature: integer - Temperature in Kelvin to apply to the light.
-
-  Minimum: 0
-
-  Maximum: 1
-
-* intensity: float - Intensity multiplier to apply to the light.
-
-  Minimum: 0
-
-  Maximum: 1
-
-* range: float - Range of the light.
-
-  Minimum: 0
-
-  Maximum: 1
-
-* spot_angle - Angle of the light's spotlight cone in degrees.
-
-  * inner: float - Inner spot angle.
-
-  * outer: float - Outer spot angle.
-
-  Minimum: 0
-
-  Maximum: 1
-
-* type - Type of the light. Can be "directional", "spot", or "point".
-
-  Minimum: 1
-
-  Maximum: 1
+It does not contain any additional fields.
 
 # Terrain Entity Definition
 
@@ -124,35 +112,32 @@ The terrain entity extends the [base entity](https://github.com/Five-Squared-Int
 
 Additional Fields:
 
-* length: float - Length of the terrain.
+* length: double - Length (in meters) of the terrain.
 
   Minimum: 1
 
   Maximum: 1
 
-* width: float - Width of the terrain.
+* width: double - Width (in meters) of the terrain.
 
   Minimum: 1
 
   Maximum: 1
 
-* height: float - Height of the terrain.
+* height: double - Height (in meters) of the terrain.
 
   Minimum: 1
 
   Maximum: 1
 
-* heights: string - Heightmap for the terrain. A JSON-formatted list of lists of floats.
+* heights: string - A comma-separated 2D array of heights.
 
-  Example:
+  Example (for a 4x4x4 terrain):
 
   ```
-  "[
-     [ 1, 2, 3 ],
-     [ 4, 5, 6 ],
-     [ 7, 8, 9 ]
-   ]"
+  "0,1,2,3;3,2,1,0;1,2,0,3;2,1,3,0"
   ```
+  
   Minimum: 1
 
   Maximum: 1
@@ -163,26 +148,20 @@ The text entity extends the [base entity](https://github.com/Five-Squared-Intera
 
 Additional Fields:
 
-* text: string - The text to populate the text entity with.
+* text: string - Text to place on the text entity.
 
   Minimum: 1
 
   Maximum: 1
 
-* font_family: string - the font family to use for the text entity.
+* font_size: float - Size to apply to the text entity's font.
 
   Minimum: 1
 
   Maximum: 1
+  
+# Voxel Entity Definition
 
-* font_size: integer - the font size to use for the text entity.
+The voxel entity extends the [base entity](https://github.com/Five-Squared-Interactive/VEML/wiki/Entity#base-entity-definition).
 
-  Minimum: 1
-
-  Maximum: 1
-
-* world_space: bool - Whether or not the text entity is placed in world space (versus on the screen).
-
-  Minimum: 1
-
-  Maximum: 1
+It does not contain any additional fields.
