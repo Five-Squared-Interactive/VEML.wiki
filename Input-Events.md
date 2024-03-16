@@ -4,7 +4,9 @@ Parameters to a function should be represented using a single "?".
 
 ***
 
-# Input Event Fields
+# VEML v1.0+
+
+## Input Event Fields
 
 * input - Input to monitor
 
@@ -24,7 +26,7 @@ Parameters to a function should be represented using a single "?".
 
   Maximum: 1
 
-## Examples
+### Examples
 
 ```
 <inputevent input="move" event="MoveCharacter(?);"></inputevent>
@@ -42,7 +44,7 @@ Parameters to a function should be represented using a single "?".
 <inputevent input="endlook" event="EndLookCharacter();"></inputevent>
 ```
 
-# Input types
+## Input types
 
 This section outlines the inputs defined by the VEML specification.
 
