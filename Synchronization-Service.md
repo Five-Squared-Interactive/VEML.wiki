@@ -6,7 +6,9 @@ A synchronization service is simply a web service that provides synchronization 
 
 # Synchronization Services
 
-## Synchronization Service Fields
+## v1.0+
+
+### Synchronization Service Fields
 
 * type - Type of synchronization service (i.e. vss)
 
@@ -40,7 +42,7 @@ A synchronization service is simply a web service that provides synchronization 
 
   Maximum: 1
 
-## VOS Synchronization Service
+### VOS Synchronization Service
 
 The Virtual reality Operating System (VOS) Synchronization Service (VSS) is an MQTT-based protocol for performing entity synchronization.
 
