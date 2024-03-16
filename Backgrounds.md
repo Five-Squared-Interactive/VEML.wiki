@@ -1,6 +1,6 @@
 The VEML document must specify a background for the environment. This page outlines the background options for the VEML environment.
 
-# Background Options
+# v1.0+ Background Options
 
 * **panorama** - Use a panorama image.
 
