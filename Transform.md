@@ -1,11 +1,13 @@
 The transform describes an entity's transformation. This page outlines the transform structure of the VEML specification.
 
-# Transform Types
-- [Scale Transform](https://github.com/Five-Squared-Interactive/VEML/wiki/Transform#scale-transform): Contains position, rotation, and scale.
-- [Size Transform](https://github.com/Five-Squared-Interactive/VEML/wiki/Transform#size-transform): Contains position, rotation, and size.
-- [Canvas Transform](https://github.com/Five-Squared-Interactive/VEML/wiki/Transform#canvas-transform): Contains position-percent and size-percent.
+# v1.0+
 
-# Scale Transform
+## Transform Types
+- [Scale Transform](https://github.com/Five-Squared-Interactive/VEML/wiki/Transform#v10-scale-transform): Contains position, rotation, and scale.
+- [Size Transform](https://github.com/Five-Squared-Interactive/VEML/wiki/Transform#v10-size-transform): Contains position, rotation, and size.
+- [Canvas Transform](https://github.com/Five-Squared-Interactive/VEML/wiki/Transform#v10-canvas-transform): Contains position-percent and size-percent.
+
+## v1.0+ Scale Transform
 
 A transform for an entity represented by a position, rotation, and scale.
 
@@ -35,7 +37,7 @@ A transform for an entity represented by a position, rotation, and scale.
 
   * z: float - Z component of the entity's scale.
 
-# Size Transform
+## v1.0+ Size Transform
 
 A transform for an entity represented by a position, rotation, and size.
 
@@ -65,7 +67,7 @@ A transform for an entity represented by a position, rotation, and size.
 
   * z: float - Z component of the entity's size (in meters).
 
-# Canvas Transform
+## v1.0+ Canvas Transform
 
 A transform for a UI element entity represented by a position, rotation, and scale.
 
