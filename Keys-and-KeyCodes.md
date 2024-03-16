@@ -2,6 +2,8 @@ VEML supports the following keys and keycodes.
 
 ***
 
+# v1.0+
+
 | Key | Key Code |
 | ---------- | ----------- |
 | Escape | Escape |
